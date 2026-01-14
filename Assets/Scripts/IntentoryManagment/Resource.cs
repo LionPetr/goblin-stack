@@ -9,7 +9,7 @@ using UnityEngine;
  * - contains ResourceData object which contains information about the current resource 
  * 1/5/2026
  */
-public class Resource : MonoBehaviour
+public class Resource : MonoBehaviour       
 {
     //pos and variables for adjusting resource travel mechanic
     public GameObject inventorySlot;

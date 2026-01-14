@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -21,6 +22,8 @@ public class Inventory : MonoBehaviour
     public int inventorySize = 5;
     public Transform inventoryPosition;
     public Vector3 itemOffset = new Vector3 (0, 0.2f, 0);
+
+    public event Action OnInventoryBecameNonEmpty;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -53,6 +56,11 @@ public class Inventory : MonoBehaviour
             resource.startTravel();
 
             resourceCount++;
+
+            if (resources.Count == 1)
+            {
+                OnInventoryBecameNonEmpty?.Invoke();
+            }
             return true;
         }
         return false;
@@ -82,6 +90,11 @@ public class Inventory : MonoBehaviour
             return null;
         }
         return resources[resources.Count - 1];
+    }
+
+    public bool IsEmpty()
+    {
+        return resources.Count == 0;
     }
 }
 
