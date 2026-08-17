@@ -45,14 +45,8 @@ public class Inventory : MonoBehaviour
         if (resourceCanBeAdded(resource))
         {
             resources.Add(resource);
-
-            resource.inventorySlot.transform.SetParent(inventoryPosition);
-
-            resource.inventorySlot.transform.localPosition = resource.resourceData.offset * resourceCount;
-            resource.inventorySlot.transform.localRotation = Quaternion.identity;
-            resource.startTravel();
-
-            resourceCount++;
+            resource.startTravel(inventoryPosition, resources.Count - 1);
+            resourceCount = resources.Count;
             return true;
         }
         return false;
@@ -72,7 +66,7 @@ public class Inventory : MonoBehaviour
     {
         return (resource != null && 
                 resources.Count < inventorySize && 
-                (resources.Count == 0 || resources[0].resourceData.name == resource.resourceData.name));
+                (resources.Count == 0 || resources[0].resourceData == resource.resourceData));
     }
 
     public Resource GetFirstResource()

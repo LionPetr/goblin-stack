@@ -12,7 +12,8 @@ using UnityEngine;
 public class Resource : MonoBehaviour
 {
     //pos and variables for adjusting resource travel mechanic
-    public GameObject inventorySlot;
+    Transform mount;
+    int slotIndex;
     public float travelTime = 4f;
     public float arcHeight = 1.0f;
     public float t;
@@ -34,10 +35,12 @@ public class Resource : MonoBehaviour
         }
     }
 
-    public void startTravel()
+    public void startTravel(Transform mount, int slotIndex)
     {
+        this.mount = mount;
+        this.slotIndex = slotIndex;
         start = transform.position;
-        t = 0;
+        t = 0f;
         traveling = true;
     }
 
@@ -46,7 +49,7 @@ public class Resource : MonoBehaviour
         t += Time.deltaTime / travelTime;
         t = Mathf.Clamp01(t);
 
-        Vector3 end = inventorySlot.transform.position;
+        Vector3 end = mount.position + (slotIndex * resourceData.offset);
 
         Vector3 linearPos = Vector3.Lerp(start, end, t);
 
@@ -54,7 +57,7 @@ public class Resource : MonoBehaviour
 
         Vector3 finalPos = linearPos + Vector3.up * height;
         transform.position = finalPos;
-        transform.rotation = Quaternion.Slerp(transform.rotation, inventorySlot.transform.rotation, Time.deltaTime * 5f);
+        transform.rotation = Quaternion.Slerp(transform.rotation, mount.rotation, Time.deltaTime * 5f);
 
         if (t >= 1f)
         {
